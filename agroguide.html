@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Agro Guide</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f9f4;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #2e7d32;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    .container {
+      padding: 20px;
+    }
+    h2 {
+      color: #2e7d32;
+    }
+    select, button, input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    button {
+      background: #2e7d32;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    .result {
+      background: #ffffff;
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.1);
+    }
+    footer {
+      text-align: center;
+      padding: 10px;
+      font-size: 14px;
+      color: gray;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Agro Guide 🌾</h1>
+  <p>Your Smart Crop Advisor</p>
+</header>
+
+<div class="container">
+
+  <h2>Select Crop</h2>
+  <select id="crop">
+    <option value="">-- Choose Crop --</option>
+    <option value="rice">Rice</option>
+    <option value="cotton">Cotton</option>
+    <option value="chilli">Chilli</option>
+  </select>
+
+  <h2>Select Problem</h2>
+  <select id="problem">
+    <option value="">-- Choose Problem --</option>
+    <option value="yellow">Yellow Leaves</option>
+    <option value="spots">Leaf Spots</option>
+    <option value="pests">Pest Attack</option>
+    <option value="growth">Low Growth</option>
+  </select>
+
+  <h2>Upload Crop Image (optional)</h2>
+  <input type="file">
+
+  <button onclick="getAdvice()">Get Advice</button>
+
+  <div id="output" class="result" style="display:none;"></div>
+
+</div>
+
+<footer>
+  © 2026 Agro Guide | Helping Farmers Grow Better
+</footer>
+
+<script>
+  function getAdvice() {
+    const crop = document.getElementById("crop").value;
+    const problem = document.getElementById("problem").value;
+    const output = document.getElementById("output");
+
+    if (!crop || !problem) {
+      alert("Please select crop and problem");
+      return;
+    }
+
+    let advice = "";
+
+    if (crop === "rice" && problem === "yellow") {
+      advice = "Possible Nitrogen deficiency. Apply Urea 45kg per acre. Avoid if rain expected.";
+    } else if (crop === "cotton" && problem === "pests") {
+      advice = "Possible Bollworm attack. Use recommended pesticide 1ml per liter. Spray in evening.";
+    } else if (crop === "chilli" && problem === "spots") {
+      advice = "Fungal leaf spot detected. Apply fungicide 2g per liter. Repeat after 7 days.";
+    } else {
+      advice = "General advisory: Please consult agri expert for accurate diagnosis.";
+    }
+
+    output.style.display = "block";
+    output.innerHTML = `
+      <h3>Agro Guide Recommendation ✅</h3>
+      <p>${advice}</p>
+      <p><b>Weather Alert:</b> Avoid spraying if rain is expected in next 24 hours.</p>
+    `;
+  }
+</script>
+
+</body>
+</html>
